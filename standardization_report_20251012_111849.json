@@ -1,0 +1,493 @@
+{
+  "total_fields": 100,
+  "unique_fields": 83,
+  "popular_fields": [
+    [
+      "userid",
+      3
+    ],
+    [
+      "orderid",
+      3
+    ],
+    [
+      "productid",
+      3
+    ],
+    [
+      "categoryid",
+      3
+    ],
+    [
+      "username",
+      2
+    ],
+    [
+      "name",
+      2
+    ],
+    [
+      "email",
+      2
+    ],
+    [
+      "phone",
+      2
+    ],
+    [
+      "address",
+      2
+    ],
+    [
+      "ordernum",
+      2
+    ]
+  ],
+  "variations": {
+    "userid": {
+      "count": 3,
+      "variations": [
+        "id",
+        "user_id",
+        "userid"
+      ],
+      "most_common": "user_id"
+    },
+    "username": {
+      "count": 2,
+      "variations": [
+        "name",
+        "username"
+      ],
+      "most_common": "name"
+    },
+    "fullname": {
+      "count": 2,
+      "variations": [
+        "fullname",
+        "full_name"
+      ],
+      "most_common": "full_name"
+    },
+    "email": {
+      "count": 3,
+      "variations": [
+        "emailaddress",
+        "email",
+        "e_mail"
+      ],
+      "most_common": "emailaddress"
+    },
+    "phone": {
+      "count": 2,
+      "variations": [
+        "phone",
+        "telephone"
+      ],
+      "most_common": "phone"
+    },
+    "address": {
+      "count": 4,
+      "variations": [
+        "shippingaddress",
+        "shipping_address",
+        "address",
+        "deliveryaddress"
+      ],
+      "most_common": "shippingaddress"
+    },
+    "birthdate": {
+      "count": 3,
+      "variations": [
+        "birthday",
+        "birth_date",
+        "birthdate"
+      ],
+      "most_common": "birthday"
+    },
+    "дата_рождения": {
+      "count": 3,
+      "variations": [
+        "дата_обновления",
+        "дата_создания",
+        "дата_рождения"
+      ],
+      "most_common": "дата_обновления"
+    },
+    "createdat": {
+      "count": 3,
+      "variations": [
+        "creationdate",
+        "createdat",
+        "created_at"
+      ],
+      "most_common": "created_at"
+    },
+    "updatedat": {
+      "count": 2,
+      "variations": [
+        "updatedat",
+        "updated_at"
+      ],
+      "most_common": "updated_at"
+    },
+    "isactive": {
+      "count": 3,
+      "variations": [
+        "is_active",
+        "active",
+        "isactive"
+      ],
+      "most_common": "is_active"
+    },
+    "orderid": {
+      "count": 2,
+      "variations": [
+        "orderid",
+        "order_id"
+      ],
+      "most_common": "order_id"
+    },
+    "ordernumber": {
+      "count": 3,
+      "variations": [
+        "order_number",
+        "ordernum",
+        "ordernumber"
+      ],
+      "most_common": "order_number"
+    },
+    "orderstatus": {
+      "count": 3,
+      "variations": [
+        "status",
+        "orderstatus",
+        "order_status"
+      ],
+      "most_common": "status"
+    },
+    "totalamount": {
+      "count": 4,
+      "variations": [
+        "total_amount",
+        "amount",
+        "totalamount",
+        "total"
+      ],
+      "most_common": "total_amount"
+    },
+    "currency": {
+      "count": 2,
+      "variations": [
+        "currency",
+        "curr"
+      ],
+      "most_common": "currency"
+    },
+    "paymentmethod": {
+      "count": 4,
+      "variations": [
+        "paymentmethod",
+        "payment",
+        "paymethod",
+        "payment_method"
+      ],
+      "most_common": "paymentmethod"
+    },
+    "productid": {
+      "count": 7,
+      "variations": [
+        "producttitle",
+        "productname",
+        "productid",
+        "productcode",
+        "product_name",
+        "product_id",
+        "product_code"
+      ],
+      "most_common": "product_name"
+    },
+    "categoryid": {
+      "count": 2,
+      "variations": [
+        "category_id",
+        "categoryid"
+      ],
+      "most_common": "category_id"
+    },
+    "stockquantity": {
+      "count": 4,
+      "variations": [
+        "quantity",
+        "stock",
+        "stockquantity",
+        "stock_quantity"
+      ],
+      "most_common": "quantity"
+    },
+    "isavailable": {
+      "count": 3,
+      "variations": [
+        "is_available",
+        "isavailable",
+        "available"
+      ],
+      "most_common": "is_available"
+    }
+  },
+  "candidates": [
+    {
+      "base_field": "productid",
+      "variations": [
+        "producttitle",
+        "productname",
+        "productid",
+        "productcode",
+        "product_name",
+        "product_id",
+        "product_code"
+      ],
+      "most_common": "product_name",
+      "suggested_standard": "full_name",
+      "total_occurrences": 9,
+      "confidence": 1.0
+    },
+    {
+      "base_field": "userid",
+      "variations": [
+        "id",
+        "user_id",
+        "userid"
+      ],
+      "most_common": "user_id",
+      "suggested_standard": "user_id",
+      "total_occurrences": 5,
+      "confidence": 0.9
+    },
+    {
+      "base_field": "дата_рождения",
+      "variations": [
+        "дата_обновления",
+        "дата_создания",
+        "дата_рождения"
+      ],
+      "most_common": "дата_обновления",
+      "suggested_standard": "updated_at",
+      "total_occurrences": 3,
+      "confidence": 0.9
+    },
+    {
+      "base_field": "createdat",
+      "variations": [
+        "creationdate",
+        "createdat",
+        "created_at"
+      ],
+      "most_common": "created_at",
+      "suggested_standard": "created_at",
+      "total_occurrences": 3,
+      "confidence": 0.9
+    },
+    {
+      "base_field": "address",
+      "variations": [
+        "shippingaddress",
+        "shipping_address",
+        "address",
+        "deliveryaddress"
+      ],
+      "most_common": "shippingaddress",
+      "suggested_standard": "address",
+      "total_occurrences": 5,
+      "confidence": 0.7999999999999999
+    },
+    {
+      "base_field": "username",
+      "variations": [
+        "name",
+        "username"
+      ],
+      "most_common": "name",
+      "suggested_standard": "full_name",
+      "total_occurrences": 4,
+      "confidence": 0.7999999999999999
+    },
+    {
+      "base_field": "orderid",
+      "variations": [
+        "orderid",
+        "order_id"
+      ],
+      "most_common": "order_id",
+      "suggested_standard": "user_id",
+      "total_occurrences": 4,
+      "confidence": 0.7999999999999999
+    },
+    {
+      "base_field": "totalamount",
+      "variations": [
+        "total_amount",
+        "amount",
+        "totalamount",
+        "total"
+      ],
+      "most_common": "total_amount",
+      "suggested_standard": "total_amount",
+      "total_occurrences": 4,
+      "confidence": 0.7999999999999999
+    },
+    {
+      "base_field": "paymentmethod",
+      "variations": [
+        "paymentmethod",
+        "payment",
+        "paymethod",
+        "payment_method"
+      ],
+      "most_common": "paymentmethod",
+      "suggested_standard": "paymentmethod",
+      "total_occurrences": 4,
+      "confidence": 0.7999999999999999
+    },
+    {
+      "base_field": "categoryid",
+      "variations": [
+        "category_id",
+        "categoryid"
+      ],
+      "most_common": "category_id",
+      "suggested_standard": "user_id",
+      "total_occurrences": 4,
+      "confidence": 0.7999999999999999
+    },
+    {
+      "base_field": "stockquantity",
+      "variations": [
+        "quantity",
+        "stock",
+        "stockquantity",
+        "stock_quantity"
+      ],
+      "most_common": "quantity",
+      "suggested_standard": "quantity",
+      "total_occurrences": 4,
+      "confidence": 0.7999999999999999
+    },
+    {
+      "base_field": "fullname",
+      "variations": [
+        "fullname",
+        "full_name"
+      ],
+      "most_common": "full_name",
+      "suggested_standard": "full_name",
+      "total_occurrences": 2,
+      "confidence": 0.7999999999999999
+    },
+    {
+      "base_field": "updatedat",
+      "variations": [
+        "updatedat",
+        "updated_at"
+      ],
+      "most_common": "updated_at",
+      "suggested_standard": "updated_at",
+      "total_occurrences": 2,
+      "confidence": 0.7999999999999999
+    },
+    {
+      "base_field": "email",
+      "variations": [
+        "emailaddress",
+        "email",
+        "e_mail"
+      ],
+      "most_common": "emailaddress",
+      "suggested_standard": "email",
+      "total_occurrences": 4,
+      "confidence": 0.7000000000000001
+    },
+    {
+      "base_field": "ordernumber",
+      "variations": [
+        "order_number",
+        "ordernum",
+        "ordernumber"
+      ],
+      "most_common": "order_number",
+      "suggested_standard": "order_number",
+      "total_occurrences": 4,
+      "confidence": 0.7000000000000001
+    },
+    {
+      "base_field": "birthdate",
+      "variations": [
+        "birthday",
+        "birth_date",
+        "birthdate"
+      ],
+      "most_common": "birthday",
+      "suggested_standard": "birth_date",
+      "total_occurrences": 3,
+      "confidence": 0.7000000000000001
+    },
+    {
+      "base_field": "isactive",
+      "variations": [
+        "is_active",
+        "active",
+        "isactive"
+      ],
+      "most_common": "is_active",
+      "suggested_standard": "is_active",
+      "total_occurrences": 3,
+      "confidence": 0.7000000000000001
+    },
+    {
+      "base_field": "orderstatus",
+      "variations": [
+        "status",
+        "orderstatus",
+        "order_status"
+      ],
+      "most_common": "status",
+      "suggested_standard": "status",
+      "total_occurrences": 3,
+      "confidence": 0.7000000000000001
+    },
+    {
+      "base_field": "isavailable",
+      "variations": [
+        "is_available",
+        "isavailable",
+        "available"
+      ],
+      "most_common": "is_available",
+      "suggested_standard": "is_available",
+      "total_occurrences": 3,
+      "confidence": 0.7000000000000001
+    },
+    {
+      "base_field": "phone",
+      "variations": [
+        "phone",
+        "telephone"
+      ],
+      "most_common": "phone",
+      "suggested_standard": "phone_number",
+      "total_occurrences": 3,
+      "confidence": 0.6
+    },
+    {
+      "base_field": "currency",
+      "variations": [
+        "currency",
+        "curr"
+      ],
+      "most_common": "currency",
+      "suggested_standard": "currency",
+      "total_occurrences": 3,
+      "confidence": 0.6
+    }
+  ]
+}
