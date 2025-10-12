@@ -1,15 +1,16 @@
 # ClickHouse Field Standardization Tools
 
-Инструменты для стандартизации полей в базе данных ClickHouse согласно корпоративным стандартам именования.
+Инструменты для автоматической стандартизации полей в базе данных ClickHouse с персональными данными. Система работает в фоновом режиме, анализирует популярные наименования и приводит их к единому стандарту.
 
 ## Возможности
 
-- 🔍 **Анализ базы данных** - выявление нестандартных полей
-- 🔄 **Автоматическое преобразование** - конвертация полей в snake_case
-- 📋 **Планирование миграций** - создание планов переименования
-- 🚀 **Генерация миграций** - автоматическое создание SQL миграций
-- 📊 **Детальное логирование** - отслеживание всех операций
-- 🛡️ **Безопасность** - создание резервных копий перед изменениями
+- 🔍 **Анализ популярных наименований** - выявление самых часто используемых полей
+- 🔄 **Детектор похожих полей** - автоматическое группирование схожих наименований
+- 🚀 **Фоновая стандартизация** - работа в фоновом режиме без остановки системы
+- 📊 **Умное логирование** - детальное отслеживание успешных и неуспешных переименований
+- 🎯 **Стандартизация персональных данных** - специальные правила для полей с личной информацией
+- 🛡️ **Безопасность** - создание резервных копий и режим тестирования
+- 📈 **Статистика и отчеты** - подробная аналитика по стандартизации
 
 ## Установка
 
@@ -32,24 +33,34 @@ cp .env.example .env
 
 ## Быстрый старт
 
-### 1. Анализ базы данных
+### 1. Демонстрация (без подключения к БД)
 ```bash
-python main.py analyze
+python3 demo_standardizer.py
 ```
 
-### 2. Создание плана маппинга
+### 2. Запуск фоновой стандартизации
 ```bash
-python main.py mapping --table users
+python3 standardizer_cli.py start --dry-run
 ```
 
-### 3. Генерация миграций
+### 3. Проверка статуса
 ```bash
-python main.py migrate --table users
+python3 standardizer_cli.py status
 ```
 
-### 4. Выполнение миграций
+### 4. Просмотр логов
 ```bash
-python main.py execute migrations/20241212_143022_rename_fields_users.sql --dry-run
+python3 standardizer_cli.py logs --limit 50
+```
+
+### 5. Анализ популярных полей
+```bash
+python3 standardizer_cli.py popular --limit 20
+```
+
+### 6. Интерактивный режим
+```bash
+python3 standardizer_cli.py interactive
 ```
 
 ## Конфигурация
@@ -89,13 +100,17 @@ LOG_FILE=standardization.log
 
 ```
 standart_db/
-├── main.py                 # Основной CLI интерфейс
+├── standardizer_cli.py    # Основной CLI для фоновой стандартизации
+├── demo_standardizer.py   # Демонстрация без внешних зависимостей
+├── background_processor.py # Фоновый процессор стандартизации
+├── field_analyzer.py      # Анализатор популярных наименований
 ├── config.py              # Конфигурация
 ├── database_analyzer.py   # Анализатор базы данных
 ├── field_mapper.py        # Маппер полей
 ├── migration_generator.py # Генератор миграций
 ├── logger.py              # Система логирования
 ├── examples.py            # Примеры использования
+├── simple_test.py         # Простые тесты
 ├── requirements.txt       # Зависимости
 ├── .env.example          # Пример конфигурации
 ├── migrations/           # Директория миграций
@@ -103,6 +118,25 @@ standart_db/
 ```
 
 ## API Reference
+
+### BackgroundProcessor (Основной)
+```python
+from background_processor import BackgroundProcessor
+
+processor = BackgroundProcessor()
+processor.start_processing(tables=['users', 'orders'], dry_run=True)
+status = processor.get_status()
+logs = processor.get_logs(limit=50)
+```
+
+### FieldAnalyzer (Анализ популярности)
+```python
+from field_analyzer import FieldAnalyzer
+
+analyzer = FieldAnalyzer()
+analysis = analyzer.analyze_field_frequency(fields)
+candidates = analyzer.find_standardization_candidates()
+```
 
 ### DatabaseAnalyzer
 ```python
@@ -123,19 +157,59 @@ mapped_name = mapper.map_field_name('UserId')  # 'user_id'
 suggested = mapper.suggest_field_name('UserId', 'UInt64', 'users')
 ```
 
-### MigrationGenerator
-```python
-from migration_generator import MigrationGenerator
+## Работа с персональными данными
 
-migration_gen = MigrationGenerator()
-migration_file = migration_gen.generate_migration('users', field_mappings)
+Система специально оптимизирована для работы с персональными данными и включает:
+
+### Стандартные паттерны для персональных данных
+- **Имена**: `name`, `fname`, `lname`, `firstname`, `lastname` → `full_name`
+- **Email**: `email`, `mail`, `e_mail`, `email_address` → `email`
+- **Телефоны**: `phone`, `telephone`, `mobile`, `cell` → `phone_number`
+- **Адреса**: `address`, `addr`, `location` → `address`
+- **Даты рождения**: `birth`, `birthday`, `dob` → `birth_date`
+- **Идентификаторы**: `id`, `user_id`, `person_id` → `user_id`
+
+### Автоматическое обнаружение похожих полей
+Система автоматически группирует похожие поля и предлагает стандартные наименования:
+```bash
+python3 standardizer_cli.py candidates
 ```
+
+### Безопасная стандартизация
+- Создание резервных копий перед изменениями
+- Режим тестирования (dry-run)
+- Детальное логирование всех операций
+- Возможность отката изменений
 
 ## Примеры использования
 
-Запустите примеры:
+### Демонстрация (без подключения к БД)
 ```bash
-python examples.py
+python3 demo_standardizer.py
+```
+
+### Запуск фоновой стандартизации
+```bash
+# Тестовый режим
+python3 standardizer_cli.py start --dry-run
+
+# Реальная стандартизация
+python3 standardizer_cli.py start
+
+# Для конкретных таблиц
+python3 standardizer_cli.py start --tables users orders products
+```
+
+### Мониторинг процесса
+```bash
+# Статус
+python3 standardizer_cli.py status
+
+# Логи
+python3 standardizer_cli.py logs --limit 100
+
+# Популярные поля
+python3 standardizer_cli.py popular --limit 30
 ```
 
 ## Логирование
